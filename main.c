@@ -1,4 +1,3 @@
-
 #include "mcc_generated_files/system.h"
 #include "mcc_generated_files/pin_manager.h"
 #include "mcc_generated_files/tmr1.h"   // gravité
@@ -14,7 +13,7 @@
 #define FCY 16000000UL
 #include <libpic30.h>
 
-/* ===================== LCD : glyphes CGRAM ===================== */
+/
 static const uint8_t charEmpty[8]   = {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
 static const uint8_t charFull[8]    = {0x1F,0x1F,0x1F,0x1F,0x1F,0x1F,0x1F,0x1F};
 static const uint8_t charHalfTop[8] = {0b00110,0b00110,0b00110,0b00110,0,0,0,0};
@@ -27,7 +26,7 @@ static const uint8_t charHalfBot[8] = {0,0,0,0,0b11111,0b11111,0b11111,0b11111};
 #define TILE_HALF_TOP   2
 #define TILE_HALF_BOT   3
 
-/* ===================== Grille de pixels (16×16) ===================== */
+
 #define PIX_W 80
 #define PIX_H 16
 static uint8_t field[PIX_H][PIX_W];
@@ -52,7 +51,7 @@ static const uint8_t pieces[5][4][4] = {
 static int px = 6, py = 0;
 static int currentPiece = 0;
 
-/* ===================== Timers flags ===================== */
+
 static volatile uint8_t tick20ms = 0;
 static volatile uint8_t gravityFlag = 0;
 
@@ -61,7 +60,7 @@ static volatile uint8_t gravityFlag = 0;
 #define BTN_RIGHT_PRESSED  (PORTDbits.RD7 == 0)   // Droite (S6)
 #define BTN_DOWN_PRESSED   (PORTDbits.RD13 == 0)  // Bas (S4)
 
-/* ===================== Fonctions jeu ===================== */
+
 static void clearField(void)
 {
     for (int y = 0; y < PIX_H; y++)
